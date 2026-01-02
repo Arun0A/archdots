@@ -1,0 +1,27 @@
+
+[cursor.style]
+blinking = "Always"
+shape = "Block"
+
+[font]
+size = 10.0
+
+[font.normal]
+family = "MesloLGS Nerd Font"
+style = "Regular"
+
+[terminal.shell]
+args = ["--login"]
+program = "/bin/zsh"
+
+[window]
+opacity = 0.95
+
+[window.padding]
+x = 8
+y = 6
+
+[general]
+live_config_reload = true
+
+[terminal]

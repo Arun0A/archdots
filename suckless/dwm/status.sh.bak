@@ -1,0 +1,13 @@
+#!/bin/sh
+
+while true; do
+  battery=$(cat /sys/class/power_supply/BAT0/capacity)%
+  datetime=$(date '+%a %d %b %I:%M %p')
+
+  # Save to temp file
+  echo "$battery | $datetime" >/tmp/status_base
+  # Combine with volume status
+  volume=$(cat /tmp/status_vol 2>/dev/null || echo " ??")
+  xsetroot -name "$volume | $battery | $datetime"
+  sleep 30
+done
