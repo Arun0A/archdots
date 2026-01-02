@@ -1,7 +1,22 @@
 #!/bin/sh
 
 while true; do
+ 
+  # Battery with status
   battery=$(cat /sys/class/power_supply/BAT0/capacity)%
+  bat_stat=`cat /sys/class/power_supply/BAT0/status`
+  if [[ "$bat_stat" == "Charging"  ]]; then
+    battery+="*"
+  elif [[ "$bat_stat" == "Full"  ]]; then
+    battery+="*"
+  elif [[ "$bat_stat" == "Not charging" ]]; then
+    battery+="!"
+  elif [[ "$bat_stat" == "Discharging" ]]; then
+    battery+=""
+  else
+    battery+="E"
+  fi
+
   datetime=$(date '+%a %d %b %I:%M %p')
 
   # CPU temperature (assumes lm_sensors)
